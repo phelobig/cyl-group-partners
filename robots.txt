@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phelobig.github.io/cyl-group-partners/sitemap.xml
