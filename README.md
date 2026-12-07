@@ -9,7 +9,7 @@ Ouagadougou · Burkina Faso — +226 74 90 05 15 / +226 72 85 24 30
 
 | Page | Fichier | Contenu |
 | --- | --- | --- |
-| Accueil | `index.html` | Positionnement, expertises, univers, témoignages de méthode |
+| Accueil | `index.html` | Positionnement, expertises, univers, manifeste |
 | Expertises | `expertises.html` | Audit, recrutement, formation, voyages, restauration, qualité |
 | Événements | `evenements.html` | Mariages, team building, séminaires et réceptions |
 | Formation | `formation.html` | Savoir-vivre, service, art de la table, hygiène |
