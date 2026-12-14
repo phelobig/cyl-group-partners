@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Génère le site statique CYL Group Partners."""
 
 import os
@@ -13,15 +13,16 @@ import page_evenements
 import page_expertises
 import page_formation
 import page_home
+import page_service
 
 SITE = "https://phelobig.github.io/cyl-group-partners/"
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#09142b"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#c8a45c" stroke-width="1.4"/>
-  <path d="M32 11 52 32 32 52 12 32Z" fill="none" stroke="#c8a45c" stroke-width="0.8" opacity="0.5"/>
+  <rect width="64" height="64" fill="#061a3a"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#f0a800" stroke-width="1.4"/>
+  <path d="M32 11 52 32 32 52 12 32Z" fill="none" stroke="#f0a800" stroke-width="0.8" opacity="0.5"/>
   <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
-        font-size="34" fill="#e4c98a">C</text>
+        font-size="34" fill="#f6b91e">C</text>
 </svg>
 """
 
@@ -33,8 +34,8 @@ MANIFEST = """{
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09142b",
-  "theme_color": "#09142b",
+  "background_color": "#faf6ec",
+  "theme_color": "#061a3a",
   "icons": [
     { "src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
@@ -44,12 +45,16 @@ MANIFEST = """{
 """
 
 PAGES = [
-    ("index.html", "1.0", "2026-12-07"),
-    ("expertises.html", "0.9", "2026-12-07"),
-    ("evenements.html", "0.9", "2026-12-07"),
-    ("formation.html", "0.9", "2026-12-07"),
-    ("a-propos.html", "0.7", "2026-12-07"),
-    ("contact.html", "0.8", "2026-12-07"),
+    ("index.html", "1.0", "2026-12-14"),
+    ("expertises.html", "0.9", "2026-12-14"),
+    ("expertise-audit-conseil.html", "0.8", "2026-12-14"),
+    ("expertise-recrutement-placement.html", "0.8", "2026-12-14"),
+    ("formation.html", "0.9", "2026-12-14"),
+    ("evenements.html", "0.9", "2026-12-14"),
+    ("expertise-voyages-tourisme.html", "0.8", "2026-12-14"),
+    ("expertise-restauration-qualite.html", "0.8", "2026-12-14"),
+    ("a-propos.html", "0.7", "2026-12-14"),
+    ("contact.html", "0.8", "2026-12-14"),
 ]
 
 
@@ -105,8 +110,21 @@ def build_404():
 def main():
     write("index.html", page_home.render())
     write("expertises.html", page_expertises.render())
+    write("expertise-audit-conseil.html", page_service.render("audit-conseil"))
+    write(
+        "expertise-recrutement-placement.html",
+        page_service.render("recrutement-placement"),
+    )
     write("evenements.html", page_evenements.render())
     write("formation.html", page_formation.render())
+    write(
+        "expertise-voyages-tourisme.html",
+        page_service.render("voyages-tourisme"),
+    )
+    write(
+        "expertise-restauration-qualite.html",
+        page_service.render("restauration-qualite"),
+    )
     write("a-propos.html", page_apropos.render())
     write("contact.html", page_contact.render())
     write("404.html", build_404())

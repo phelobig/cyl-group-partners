@@ -10,9 +10,13 @@ Ouagadougou · Burkina Faso — +226 74 90 05 15 / +226 72 85 24 30
 | Page | Fichier | Contenu |
 | --- | --- | --- |
 | Accueil | `index.html` | Positionnement, expertises, univers, manifeste |
-| Expertises | `expertises.html` | Audit, recrutement, formation, voyages, restauration, qualité |
-| Événements | `evenements.html` | Mariages, team building, séminaires et réceptions |
-| Formation | `formation.html` | Savoir-vivre, service, art de la table, hygiène |
+| Expertises | `expertises.html` | Hub des six expertises |
+| Audit & conseil | `expertise-audit-conseil.html` | Diagnostic, périmètre, méthode, sondage, commande |
+| Recrutement & placement | `expertise-recrutement-placement.html` | Diagnostic, périmètre, méthode, sondage, commande |
+| Formation | `formation.html` | Programmes, sondage, formulaire de commande |
+| Événementiel | `evenements.html` | Mariages, team building, sondage, commande |
+| Voyages & tourisme | `expertise-voyages-tourisme.html` | Diagnostic, périmètre, méthode, sondage, commande |
+| Restauration & qualité | `expertise-restauration-qualite.html` | Diagnostic, périmètre, méthode, sondage, commande |
 | Le Groupe | `a-propos.html` | Histoire, conviction, méthode, implantations |
 | Contact | `contact.html` | Coordonnées, formulaire WhatsApp, accès |
 

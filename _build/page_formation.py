@@ -10,6 +10,10 @@ from common import (
     picture,
     section_head,
 )
+from service_ui import quote_section, survey_section
+from services import get
+
+SERVICE = get("formation")
 
 PROGRAMS = [
     (
@@ -110,8 +114,9 @@ def render():
             "L'excellence s'apprend",
             "Formation",
             ["Formation"],
-            actions='<a class="btn btn--gold" href="contact.html">Construire un programme '
-            + arrow() + "</a>",
+            actions='<a class="btn btn--gold" href="#devis">Commander une formation '
+            + arrow() + '</a><a class="btn btn--ghost" href="#sondage">Faire le diagnostic</a>',
+            variant="natural",
         )
         + '<section class="section"><div class="container"><div class="intro-split reveal">'
         "<h2>Un geste juste vaut <em>mille consignes</em>.</h2>"
@@ -122,7 +127,7 @@ def render():
         "d'activité. Nous privilégions la mise en situation, les feedbacks précis et les "
         "réflexes utiles dès le lendemain. Le tout dans une atmosphère exigeante et bienveillante, "
         "parce qu'on apprend mieux quand on se sent respecté.</p>"
-        '<p><a class="link-arrow" href="contact.html">Échanger sur vos besoins ' + arrow() + "</a></p>"
+        '<p><a class="link-arrow" href="#devis">Échanger sur vos besoins ' + arrow() + "</a></p>"
         "</div></div></div></section>"
         # Programs
         + '<section class="section programs"><div class="container">'
@@ -185,6 +190,9 @@ def render():
         "<h3>Ancrer</h3><p>Des repères simples, des feedbacks et un suivi pour que les "
         "nouveaux réflexes tiennent dans le temps.</p></article>"
         "</div></div></section>"
+        # Diagnostic + commande
+        + survey_section(SERVICE)
+        + quote_section(SERVICE)
         # FAQ
         + '<section class="section"><div class="container"><div class="intro-split" style="align-items:start;">'
         '<div class="reveal"><p class="eyebrow">Questions fréquentes</p>'
@@ -206,10 +214,34 @@ def render():
 
     jsonld = {
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://phelobig.github.io/cyl-group-partners/"},
-            {"@type": "ListItem", "position": 2, "name": "Formation", "item": "https://phelobig.github.io/cyl-group-partners/formation.html"},
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": SERVICE["name"],
+                "serviceType": SERVICE["name"],
+                "description": SERVICE["meta_description"],
+                "provider": {
+                    "@type": "ProfessionalService",
+                    "name": "CYL Group Partners",
+                    "telephone": ["+226 74 90 05 15", "+226 72 85 24 30"],
+                    "areaServed": "Burkina Faso",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Ouagadougou",
+                        "addressCountry": "BF",
+                    },
+                },
+                "url": "https://phelobig.github.io/cyl-group-partners/formation.html",
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Accueil",
+                     "item": "https://phelobig.github.io/cyl-group-partners/"},
+                    {"@type": "ListItem", "position": 2, "name": "Formation",
+                     "item": "https://phelobig.github.io/cyl-group-partners/formation.html"},
+                ],
+            },
         ],
     }
 

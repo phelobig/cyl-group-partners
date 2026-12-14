@@ -94,6 +94,36 @@
     });
   }
 
+  /* ---------- Menu déroulant Expertises ---------- */
+  Array.prototype.slice.call(document.querySelectorAll(".nav__item--menu")).forEach(function (item) {
+    var trigger = item.querySelector(".nav__caret");
+    if (!trigger) return;
+
+    function close() {
+      item.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("click", function (event) {
+      event.preventDefault();
+      var open = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    item.addEventListener("focusout", function (event) {
+      if (!item.contains(event.relatedTarget)) close();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!item.contains(event.target)) close();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+    });
+  });
+
   /* ---------- Reveal on scroll ---------- */
   var revealItems = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
 
@@ -307,6 +337,228 @@
       if (fallback) {
         fallback.href = url;
         fallback.hidden = false;
+      }
+    });
+  }
+
+  /* ---------- Diagnostic express ---------- */
+  var survey = document.querySelector("[data-survey]");
+
+  function surveyAnswers() {
+    if (!survey) return [];
+    return Array.prototype.slice.call(survey.querySelectorAll("[data-survey-q]")).map(function (set) {
+      var checked = set.querySelector("input:checked");
+      var legend = set.querySelector("legend");
+      var question = legend ? legend.textContent.replace(/^\s*\d+\s*/, "").trim() : "";
+      return {
+        question: question,
+        label: checked ? checked.getAttribute("data-label") || "" : "",
+        value: checked ? Number(checked.value) : 0,
+        answered: Boolean(checked)
+      };
+    });
+  }
+
+  function surveyDiagnostic() {
+    if (!survey) return "";
+    var answers = surveyAnswers();
+    if (!answers.length || answers.some(function (item) { return !item.answered; })) return "";
+    var total = answers.reduce(function (sum, item) { return sum + item.value; }, 0);
+    var maximum = Number(survey.getAttribute("data-survey-max")) || 0;
+    var band = null;
+    Array.prototype.slice.call(survey.querySelectorAll("[data-survey-band]")).some(function (node) {
+      if (total <= Number(node.getAttribute("data-max"))) {
+        band = node;
+        return true;
+      }
+      return false;
+    });
+    var scoreNode = survey.querySelector("[data-survey-score]");
+    if (scoreNode) scoreNode.textContent = String(total);
+
+    var result = survey.querySelector("[data-survey-result]");
+    if (result) {
+      Array.prototype.slice.call(result.querySelectorAll("[data-survey-band]")).forEach(function (node) {
+        node.hidden = node !== band;
+      });
+      result.hidden = false;
+    }
+
+    var label = band ? band.querySelector(".survey__band-label") : null;
+    var lines = [
+      "Diagnostic express (" + total + "/" + maximum + ")",
+      label ? "Résultat : " + label.textContent : ""
+    ];
+    answers.forEach(function (item) {
+      lines.push("• " + item.question + " → " + item.label);
+    });
+    return lines.filter(Boolean).join("\n");
+  }
+
+  if (survey) {
+    var surveyError = survey.querySelector("[data-survey-error]");
+    var surveyResult = survey.querySelector("[data-survey-result]");
+
+    survey.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var answers = surveyAnswers();
+      var complete = answers.length && answers.every(function (item) { return item.answered; });
+      if (surveyError) surveyError.hidden = complete;
+      if (!complete) {
+        if (surveyResult) surveyResult.hidden = true;
+        var firstMissing = survey.querySelector("[data-survey-q]:not(:has(input:checked))");
+        if (firstMissing) {
+          var firstInput = firstMissing.querySelector("input");
+          if (firstInput) firstInput.focus();
+        }
+        return;
+      }
+      surveyDiagnostic();
+      if (surveyResult) {
+        surveyResult.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      }
+    });
+
+    survey.addEventListener("reset", function () {
+      if (surveyError) surveyError.hidden = true;
+      if (surveyResult) surveyResult.hidden = true;
+      Array.prototype.slice.call(survey.querySelectorAll("[data-survey-band]")).forEach(function (node) {
+        node.hidden = true;
+      });
+    });
+
+    var reportBtn = survey.querySelector("[data-survey-report]");
+    if (reportBtn) {
+      reportBtn.addEventListener("click", function () {
+        var diagnostic = surveyDiagnostic();
+        var target = document.querySelector("[data-service-form]");
+        if (!diagnostic || !target) return;
+        var hidden = target.querySelector('textarea[name="diagnostic"]');
+        var chip = target.querySelector("[data-diagnostic-chip]");
+        if (hidden) hidden.value = diagnostic;
+        if (chip) chip.hidden = false;
+        target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        var message = target.querySelector('textarea[name="message"]');
+        if (message) window.setTimeout(function () { message.focus({ preventScroll: true }); }, reducedMotion ? 0 : 500);
+      });
+    }
+  }
+
+  /* ---------- Formulaire de commande → WhatsApp ---------- */
+  var serviceForm = document.querySelector("[data-service-form]");
+  if (serviceForm) {
+    var orderStatus = serviceForm.querySelector("[data-form-status]");
+    var orderFallback = serviceForm.querySelector("[data-form-fallback]");
+    var clearDiag = serviceForm.querySelector("[data-diagnostic-clear]");
+    var diagChip = serviceForm.querySelector("[data-diagnostic-chip]");
+    var diagField = serviceForm.querySelector('textarea[name="diagnostic"]');
+
+    function orderError(field, message) {
+      var holder = field.closest(".field");
+      if (!holder) return;
+      var error = holder.querySelector(".field__error");
+      if (message) {
+        field.setAttribute("aria-invalid", "true");
+        if (error) error.textContent = message;
+      } else {
+        field.removeAttribute("aria-invalid");
+        if (error) error.textContent = "";
+      }
+    }
+
+    function orderValidate() {
+      var firstInvalid = null;
+      Array.prototype.slice.call(serviceForm.querySelectorAll("input, select, textarea")).forEach(function (field) {
+        if (field.type === "hidden" || field.name === "diagnostic" || field.name === "service") return;
+        var value = (field.value || "").trim();
+        var message = "";
+        if (field.required && !value) {
+          message = "Ce champ est nécessaire pour préparer votre demande.";
+        } else if (value && field.name === "phone") {
+          message = value.replace(/[^0-9]/g, "").length >= 8
+            ? ""
+            : "Merci d’indiquer un numéro valide.";
+        } else if (value && field.type === "email") {
+          message = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+            ? ""
+            : "Cette adresse email semble incomplète.";
+        } else if (value && field.name === "message" && value.length < 10) {
+          message = "Quelques mots suffisent (10 caractères minimum).";
+        } else if (value && field.type === "text" && value.length < 2) {
+          message = "Merci de préciser cette information.";
+        }
+        orderError(field, message);
+        if (message && !firstInvalid) firstInvalid = field;
+      });
+      return firstInvalid;
+    }
+
+    function fieldLabel(field) {
+      var holder = field.closest(".field");
+      var label = holder ? holder.querySelector("label") : null;
+      return label ? label.textContent.replace(/\*/g, "").trim() : field.name;
+    }
+
+    serviceForm.addEventListener("input", function (event) {
+      if (event.target.name !== "diagnostic") orderError(event.target, "");
+    });
+
+    if (clearDiag) {
+      clearDiag.addEventListener("click", function () {
+        if (diagField) diagField.value = "";
+        if (diagChip) diagChip.hidden = true;
+      });
+    }
+
+    serviceForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var invalid = orderValidate();
+      if (invalid) {
+        invalid.focus();
+        if (orderStatus) {
+          orderStatus.hidden = false;
+          orderStatus.textContent = "Quelques informations sont à vérifier avant de préparer votre demande.";
+        }
+        return;
+      }
+
+      var service = serviceForm.getAttribute("data-service") || "votre prestation";
+      var lines = [
+        "Bonjour CYL Group Partners,",
+        "",
+        "Je souhaite commander : " + service + ".",
+        ""
+      ];
+
+      Array.prototype.slice.call(serviceForm.querySelectorAll(".field input, .field select, .field textarea")).forEach(function (field) {
+        if (field.name === "message" || field.name === "diagnostic") return;
+        var value = (field.value || "").trim();
+        if (!value) return;
+        lines.push(fieldLabel(field) + " : " + value);
+      });
+
+      var message = serviceForm.querySelector('textarea[name="message"]');
+      if (message && message.value.trim()) {
+        lines.push("", "Mon besoin :", message.value.trim());
+      }
+
+      if (diagField && diagField.value.trim()) {
+        lines.push("", diagField.value.trim());
+      }
+
+      lines.push("", "— Demande préparée depuis le site cyl-group-partners.");
+      var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+      var win = window.open(url, "_blank", "noopener,noreferrer");
+
+      if (orderStatus) {
+        orderStatus.hidden = false;
+        orderStatus.textContent = win
+          ? "WhatsApp s’ouvre avec votre demande. Il ne vous reste qu’à l’envoyer."
+          : "Votre navigateur a bloqué l’ouverture de WhatsApp. Utilisez le lien ci-dessous.";
+      }
+      if (orderFallback) {
+        orderFallback.href = url;
+        orderFallback.hidden = false;
       }
     });
   }

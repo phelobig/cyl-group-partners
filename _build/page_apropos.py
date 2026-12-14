@@ -79,7 +79,8 @@ def render():
         "continuité est notre signature — et la raison pour laquelle nos clients nous confient "
         "des projets qui comptent.</p>"
         '<div class="manifesto__signature">'
-        '<span class="brand__seal" aria-hidden="true"><span>C</span></span>'
+        '<img class="brand__signature" src="assets/images/logo.webp" alt="" width="700" '
+        'height="200" loading="lazy" decoding="async">'
         "<div><strong>CYL Group Partners</strong>"
         "<span>Votre partenaire de confiance</span></div></div>"
         "</div></div></div></section>"

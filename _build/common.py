@@ -3,6 +3,8 @@ import os
 
 from PIL import Image
 
+from services import SERVICES
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "assets", "images")
 SITE = "https://phelobig.github.io/cyl-group-partners/"
@@ -104,10 +106,10 @@ def arrow_up(cls=""):
 
 def brand(href="index.html"):
     return (
-        '<a class="brand" href="%s">'
-        '<span class="brand__seal" aria-hidden="true"><span>C</span></span>'
-        '<span class="brand__word"><span class="brand__cyl">CYL</span>'
-        '<span class="brand__gp">GROUP PARTNERS</span></span></a>' % href
+        '<a class="brand" href="%s" aria-label="CYL Group Partners — accueil">'
+        '<img class="brand__logo" src="assets/images/logo.webp" alt="CYL Group Partners" '
+        'width="700" height="200" decoding="async">'
+        "</a>" % href
     )
 
 
@@ -121,12 +123,50 @@ NAV = [
 ]
 
 
+def _caret():
+    return (
+        '<button class="nav__caret" type="button" aria-expanded="false" '
+        'aria-controls="nav-expertises" aria-label="Ouvrir le menu Expertises">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="m6 9 6 6 6-6"/></svg></button>'
+    )
+
+
 def header(page, solid=False):
     links = []
     mobile = []
     for index, (href, label, key) in enumerate(NAV, start=1):
         active = " is-active" if key == page else ""
         current = ' aria-current="page"' if key == page else ""
+        if key == "expertises":
+            sub = "".join(
+                '<a href="%s"><span>%s</span><span>%s</span></a>'
+                % (service["file"], service["num"], service["nav"])
+                for service in SERVICES
+            )
+            links.append(
+                '<div class="nav__item nav__item--menu">'
+                '<a class="nav__link%s" href="%s"%s>%s</a>%s'
+                '<div class="nav__sub" id="nav-expertises">%s'
+                '<a class="nav__sub-all" href="expertises.html">'
+                "<span>Toutes les expertises</span><span>→</span></a></div></div>"
+                % (active, href, current, label, _caret(), sub)
+            )
+            mobile.append(
+                '<li><a class="mobile-menu__link%s" href="%s"%s>'
+                '<span class="mobile-menu__num">%02d</span><span>%s</span></a>'
+                '<ul class="mobile-menu__sub">%s</ul></li>'
+                % (
+                    active, href, current, index, label,
+                    "".join(
+                        '<li><a href="%s"><span>%s</span>%s</a></li>'
+                        % (service["file"], service["num"], service["nav"])
+                        for service in SERVICES
+                    ),
+                )
+            )
+            continue
         links.append(
             '<a class="nav__link%s" href="%s"%s>%s</a>' % (active, href, current, label)
         )
@@ -165,14 +205,8 @@ def header(page, solid=False):
 
 
 def footer():
-    expertises = [
-        ("expertises.html#audit", "Audit & conseil"),
-        ("expertises.html#recrutement", "Recrutement & placement"),
-        ("expertises.html#formation", "Formation"),
-        ("evenements.html", "Événementiel"),
-        ("expertises.html#voyages", "Voyages & tourisme"),
-        ("expertises.html#restauration", "Restauration & distribution"),
-    ]
+    expertises = [(service["file"], service["nav"]) for service in SERVICES]
+    expertises.append(("expertises.html", "Toutes les expertises"))
     links = "".join('<li><a href="%s">%s</a></li>' % item for item in expertises)
     nav = "".join(
         '<li><a href="%s">%s</a></li>' % (href, label) for href, label, _ in NAV
@@ -185,9 +219,9 @@ def footer():
         + '<p class="footer__tag">Conseil, recrutement, formation et événementiel pour les hôtels, restaurants et entreprises qui visent l’excellence.</p>'
         '<p class="footer__seal">Votre partenaire de confiance · Ouagadougou</p>'
         "</div>"
-        '<div class="footer__col"><h3>Navigation</h3><ul>' + nav + "</ul></div>"
-        '<div class="footer__col"><h3>Expertises</h3><ul>' + links + "</ul></div>"
-        '<div class="footer__col"><h3>Contact</h3><ul class="footer__contact">'
+        '<div class="footer__col"><h2>Navigation</h2><ul>' + nav + "</ul></div>"
+        '<div class="footer__col"><h2>Expertises</h2><ul>' + links + "</ul></div>"
+        '<div class="footer__col"><h2>Contact</h2><ul class="footer__contact">'
         '<li><span>Téléphone</span><a href="tel:+22674900515">+226 74 90 05 15</a></li>'
         '<li><span>Téléphone</span><a href="tel:+22672852430">+226 72 85 24 30</a></li>'
         '<li><span>WhatsApp</span><a href="https://wa.me/22674900515" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>'
@@ -264,7 +298,7 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
         "<title>%s</title>\n"
         '<meta name="description" content="%s">\n'
         '<link rel="canonical" href="%s">\n'
-        '<meta name="theme-color" content="#09142b">\n'
+        '<meta name="theme-color" content="#061a3a">\n'
         '<meta name="robots" content="index, follow">\n'
         '<meta property="og:type" content="website">\n'
         '<meta property="og:locale" content="fr_FR">\n'
@@ -286,7 +320,7 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
         '<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
         "%s"
-        '<link rel="stylesheet" href="css/styles.css">\n'
+        '<link rel="stylesheet" href="css/styles.css?v=2">\n'
         '<script>document.documentElement.classList.add("js");</script>\n'
         "%s\n</head>\n"
         '<body id="top">\n'
@@ -294,7 +328,7 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
         '<main id="main">\n%s\n</main>\n'
         "%s\n"
         "%s\n"
-        '<script src="js/site.js" defer></script>\n'
+        '<script src="js/site.js?v=2" defer></script>\n'
         "</body>\n</html>\n"
         % (title, description, canonical, title, description, canonical, og, title, description, og,
            preload, ld, header(page, solid), content, footer(), lightbox())
@@ -303,16 +337,16 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
 
 def breadcrumb(*items):
     parts = ['<a href="index.html">Accueil</a>']
-    for index, item in enumerate(items):
+    for item in items:
         parts.append('<span aria-hidden="true">/</span>')
-        if index == len(items) - 1:
-            parts.append("<span>%s</span>" % item)
+        if isinstance(item, tuple):
+            parts.append('<a href="%s">%s</a>' % item)
         else:
             parts.append("<span>%s</span>" % item)
     return '<nav class="page-hero__breadcrumb" aria-label="Fil d’Ariane">%s</nav>' % "".join(parts)
 
 
-def page_hero(title, lead, image, alt, caption, eyebrow, crumbs, actions="", position="center 22%"):
+def page_hero(title, lead, image, alt, caption, eyebrow, crumbs, actions="", position="center 22%", variant=""):
     media = picture(
         image,
         alt,
@@ -324,13 +358,16 @@ def page_hero(title, lead, image, alt, caption, eyebrow, crumbs, actions="", pos
         '<p class="eyebrow">%s</p><h1>%s</h1><p class="page-hero__lead">%s</p>%s'
         % (eyebrow, title, lead, actions)
     )
+    media_class = "page-hero__media"
+    if variant:
+        media_class += " page-hero__media--%s" % variant
     return (
         '<section class="page-hero">'
         '<div class="page-hero__content">'
         + crumb_html(crumbs)
         + head
         + "</div>"
-        '<div class="page-hero__media">'
+        '<div class="%s">' % media_class
         + media
         + '<span class="page-hero__frame" aria-hidden="true"></span>'
         + '<span class="page-hero__caption">%s</span></div></section>' % caption
@@ -341,7 +378,10 @@ def crumb_html(crumbs):
     html = ['<a href="index.html">Accueil</a>']
     for crumb in crumbs:
         html.append('<span aria-hidden="true">/</span>')
-        html.append("<span>%s</span>" % crumb)
+        if isinstance(crumb, tuple):
+            html.append('<a href="%s">%s</a>' % crumb)
+        else:
+            html.append("<span>%s</span>" % crumb)
     return '<nav class="page-hero__breadcrumb" aria-label="Fil d’Ariane">%s</nav>' % "".join(html)
 
 

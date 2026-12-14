@@ -10,6 +10,10 @@ from common import (
     picture,
     section_head,
 )
+from service_ui import quote_section, survey_section
+from services import get
+
+SERVICE = get("evenementiel")
 
 VENUES = [
     (
@@ -100,8 +104,9 @@ def render():
             "L'émotion se prépare",
             "Événementiel",
             ["Événements"],
-            actions='<a class="btn btn--gold" href="contact.html">Imaginer votre événement '
-            + arrow() + "</a>",
+            actions='<a class="btn btn--gold" href="#devis">Commander votre événement '
+            + arrow() + '</a><a class="btn btn--ghost" href="#sondage">Faire le diagnostic</a>',
+            variant="natural",
         )
         + '<section class="section"><div class="container"><div class="intro-split reveal">'
         "<h2>L'élégance n'est jamais un hasard.</h2>"
@@ -151,7 +156,7 @@ def render():
         "<li>Créer des souvenirs communs</li>"
         "<li>Célébrer les réussites</li>"
         "</ul>"
-        '<p><a class="link-arrow" href="contact.html">Construire votre programme ' + arrow() + "</a></p>"
+        '<p><a class="link-arrow" href="#devis">Construire votre programme ' + arrow() + "</a></p>"
         "</div></div></div></section>"
         # Venues
         + '<section class="section section--sand"><div class="container">'
@@ -198,6 +203,9 @@ def render():
         "<h3>Veiller</h3><p>Jusqu'au dernier invité, nous restons attentifs aux détails qui "
         "font qu'un moment devient un souvenir.</p></article>"
         "</div></div></section>"
+        # Diagnostic + commande
+        + survey_section(SERVICE)
+        + quote_section(SERVICE)
         + cta_band(
             "Votre événement commence ici",
             "Racontez-nous <em>votre moment.</em>",
@@ -210,10 +218,34 @@ def render():
 
     jsonld = {
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://phelobig.github.io/cyl-group-partners/"},
-            {"@type": "ListItem", "position": 2, "name": "Événements", "item": "https://phelobig.github.io/cyl-group-partners/evenements.html"},
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": SERVICE["name"],
+                "serviceType": SERVICE["name"],
+                "description": SERVICE["meta_description"],
+                "provider": {
+                    "@type": "ProfessionalService",
+                    "name": "CYL Group Partners",
+                    "telephone": ["+226 74 90 05 15", "+226 72 85 24 30"],
+                    "areaServed": "Burkina Faso",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Ouagadougou",
+                        "addressCountry": "BF",
+                    },
+                },
+                "url": "https://phelobig.github.io/cyl-group-partners/evenements.html",
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Accueil",
+                     "item": "https://phelobig.github.io/cyl-group-partners/"},
+                    {"@type": "ListItem", "position": 2, "name": "Événements",
+                     "item": "https://phelobig.github.io/cyl-group-partners/evenements.html"},
+                ],
+            },
         ],
     }
 
