@@ -216,13 +216,7 @@ def render():
         "<h2>La rigueur au service de <em>l’émotion</em>.</h2>"
         "<p>Une approche simple et exigeante, éprouvée sur le terrain, qui transforme "
         "les intentions en résultats visibles.</p>"
-        '<figure class="method__figure">'
-        + picture(
-            "community",
-            "Une équipe soudée, image de la cohésion recherchée par CYL Group Partners",
-            sizes="(max-width: 900px) 100vw, 340px",
-        )
-        + "</figure></div>"
+        "</div>"
         '<ol class="steps">' + steps_html + "</ol>"
         "</div></div></section>"
         # Citation
