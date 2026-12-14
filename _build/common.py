@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 
 from PIL import Image
@@ -320,7 +320,7 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
         '<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
         "%s"
-        '<link rel="stylesheet" href="css/styles.css?v=2">\n'
+        '<link rel="stylesheet" href="css/styles.css?v=3">\n'
         '<script>document.documentElement.classList.add("js");</script>\n'
         "%s\n</head>\n"
         '<body id="top">\n'
@@ -328,7 +328,7 @@ def layout(page, title, description, content, solid=False, slug="", jsonld=None,
         '<main id="main">\n%s\n</main>\n'
         "%s\n"
         "%s\n"
-        '<script src="js/site.js?v=2" defer></script>\n'
+        '<script src="js/site.js?v=3" defer></script>\n'
         "</body>\n</html>\n"
         % (title, description, canonical, title, description, canonical, og, title, description, og,
            preload, ld, header(page, solid), content, footer(), lightbox())
