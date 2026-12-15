@@ -1542,6 +1542,14 @@ body.menu-open {
   padding-inline: var(--gutter);
 }
 
+.page-hero--simple {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-hero--simple .page-hero__content {
+  max-width: 56rem;
+}
+
 .page-hero__content {
   min-width: 0;
 }
@@ -2255,6 +2263,10 @@ body.menu-open {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(1.8rem, 4vw, 4rem);
   align-items: center;
+}
+
+.brand-spread--text {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .brand-spread__figure {

@@ -51,11 +51,10 @@ def render():
             "Conseil, recrutement, formation, événementiel, voyages et qualité : "
             "six métiers complémentaires, une seule exigence. Chaque expertise a sa "
             "page, son diagnostic et son formulaire de commande.",
-            "community",
-            "Une équipe soudée, à l’image de l’accompagnement CYL Group Partners",
-            "Un partenaire, pas un prestataire",
-            "Nos expertises",
-            ["Expertises"],
+            image=None,
+            eyebrow="Nos expertises",
+            caption="Un partenaire, pas un prestataire",
+            crumbs=["Expertises"],
             actions='<a class="btn btn--gold" href="#services">Choisir une expertise '
             + arrow() + '</a><a class="btn btn--ghost" href="contact.html">Prendre contact</a>',
         )
@@ -147,6 +146,5 @@ def render():
         content,
         slug="expertises.html",
         jsonld=jsonld,
-        preload='<link rel="preload" as="image" href="assets/images/community-960.avif" '
-        'type="image/avif" media="(min-width: 900px)">',
+        preload="",
     )

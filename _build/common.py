@@ -14,15 +14,11 @@ WA_1 = "https://wa.me/22674900515"
 WA_2 = "https://wa.me/22672852430"
 
 WIDTHS = {
-    "hero": [960, 1440],
-    "community": [640, 960],
     "mariage": [560, 840],
     "team-building": [560, 840],
     "formation": [560, 840],
     "solutions": [560, 840],
-    "brand-board": [1200],
     "gallery-audit": [480, 760],
-    "gallery-hospitality": [480, 760],
     "gallery-quality": [480, 760],
     "gallery-direction": [480, 760],
     "gallery-recruitment": [480, 760],
@@ -346,31 +342,38 @@ def breadcrumb(*items):
     return '<nav class="page-hero__breadcrumb" aria-label="Fil d’Ariane">%s</nav>' % "".join(parts)
 
 
-def page_hero(title, lead, image, alt, caption, eyebrow, crumbs, actions="", position="center 22%", variant=""):
-    media = picture(
-        image,
-        alt,
-        sizes="(max-width: 900px) 100vw, 48vw",
-        eager=True,
-        style="object-position:%s" % position,
-    )
+def page_hero(title, lead, image=None, alt="", caption="", eyebrow="", crumbs=(), actions="", position="center 22%", variant=""):
     head = (
         '<p class="eyebrow">%s</p><h1>%s</h1><p class="page-hero__lead">%s</p>%s'
         % (eyebrow, title, lead, actions)
     )
-    media_class = "page-hero__media"
-    if variant:
-        media_class += " page-hero__media--%s" % variant
+    media_html = ""
+    if image:
+        media = picture(
+            image,
+            alt,
+            sizes="(max-width: 900px) 100vw, 48vw",
+            eager=True,
+            style="object-position:%s" % position,
+        )
+        media_class = "page-hero__media"
+        if variant:
+            media_class += " page-hero__media--%s" % variant
+        media_html = (
+            '<div class="%s">' % media_class
+            + media
+            + '<span class="page-hero__frame" aria-hidden="true"></span>'
+            + '<span class="page-hero__caption">%s</span></div>' % caption
+        )
+    hero_class = "page-hero" + ("" if image else " page-hero--simple")
     return (
-        '<section class="page-hero">'
-        '<div class="page-hero__content">'
+        '<section class="%s">' % hero_class
+        + '<div class="page-hero__content">'
         + crumb_html(crumbs)
         + head
         + "</div>"
-        '<div class="%s">' % media_class
-        + media
-        + '<span class="page-hero__frame" aria-hidden="true"></span>'
-        + '<span class="page-hero__caption">%s</span></div></section>' % caption
+        + media_html
+        + "</section>"
     )
 
 

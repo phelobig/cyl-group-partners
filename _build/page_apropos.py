@@ -54,13 +54,12 @@ def render():
     content = (
         page_hero(
             "Une maison de <em>confiance</em>, ancrée à Ouagadougou.",
-            "CYL Group Partners réunit le conseil, l'hospitalité et l'événementiel autour "
-            "d'une même conviction : la qualité d'un accueil change la qualité d'une relation.",
-            "community",
-            "Rassemblement ouest-africain, image des valeurs de partage de CYL Group Partners",
-            "Ensemble, construisons un avenir meilleur",
-            "Le Groupe",
-            ["Le Groupe"],
+            "CYL Group Partners réunit le conseil, l’hospitalité et l’événementiel autour "
+            "d’une même conviction : la qualité d’un accueil change la qualité d’une relation.",
+            image=None,
+            eyebrow="Le Groupe",
+            caption="Ensemble, construisons un avenir meilleur",
+            crumbs=["Le Groupe"],
         )
         # Story
         + '<section class="section"><div class="container"><div class="manifesto__grid">'
@@ -124,13 +123,8 @@ def render():
         )
         + '<div class="difference-list">' + differences + "</div></div></section>"
         # Brand spread
-        + '<section class="section section--sand"><div class="container"><div class="brand-spread">'
-        '<figure class="brand-spread__figure reveal">'
-        + picture("brand-board", "Identité visuelle et logo CYL Group Partners",
-                  sizes="(max-width: 900px) 100vw, 60vw")
-        + '<figcaption class="brand-spread__caption">Une identité pensée comme une maison : '
-        "des lignes sobres, une typographie noble, une signature constante.</figcaption></figure>"
-        '<div class="brand-spread__body reveal" style="--delay:120ms">'
+        + '<section class="section section--sand"><div class="container"><div class="brand-spread brand-spread--text">'
+        '<div class="brand-spread__body reveal">'
         '<p class="eyebrow">Notre signature</p>'
         "<h2>Une élégance qui ne <em>s'explique pas</em>, qui se ressent.</h2>"
         "<p>Du choix des mots à la dernière assiette, nous cultivons une même idée du soin : "
@@ -184,6 +178,5 @@ def render():
         content,
         slug="a-propos.html",
         jsonld=jsonld,
-        preload='<link rel="preload" as="image" href="assets/images/community-960.avif" '
-        'type="image/avif" media="(min-width: 900px)">',
+        preload="",
     )

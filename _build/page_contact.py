@@ -69,12 +69,10 @@ def render():
             "Parlons de <em>votre projet</em>.",
             "Un audit, un recrutement, une formation, un événement : dites-nous ce que "
             "vous avez en tête. Nous vous répondrons avec attention et simplicité.",
-            "solutions",
-            "Solutions hôtelières CYL Group Partners de A à Z",
-            "Votre partenaire de A à Z",
-            "Contact",
-            ["Contact"],
-            position="center 20%",
+            image=None,
+            eyebrow="Contact",
+            caption="Votre partenaire de A à Z",
+            crumbs=["Contact"],
             actions='<a class="btn btn--gold" href="#formulaire">Écrire un message '
             + arrow() + '</a><a class="btn btn--ghost" href="https://wa.me/22674900515" '
             'target="_blank" rel="noopener">WhatsApp</a>',
@@ -197,6 +195,5 @@ def render():
         content,
         slug="contact.html",
         jsonld=jsonld,
-        preload='<link rel="preload" as="image" href="assets/images/solutions-840.avif" '
-        'type="image/avif" media="(min-width: 900px)">',
+        preload="",
     )
