@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Page Contact."""
 
 from common import (
@@ -74,7 +74,7 @@ def render():
             caption="Votre partenaire de A à Z",
             crumbs=["Contact"],
             actions='<a class="btn btn--gold" href="#formulaire">Écrire un message '
-            + arrow() + '</a><a class="btn btn--ghost" href="https://wa.me/22674900515" '
+            + arrow() + '</a><a class="btn btn--ghost" href="https://wa.me/22674919515" '
             'target="_blank" rel="noopener">WhatsApp</a>',
         )
         + '<section class="section contact" id="formulaire"><div class="container">'
@@ -85,10 +85,10 @@ def render():
         '<div><p class="eyebrow">Nous joindre</p>'
         "<h2>Une maison ouverte,<br>une réponse attentive.</h2></div>"
         '<div class="contact-card__item"><span class="contact-card__label">Téléphone</span>'
-        '<a class="contact-card__value" href="tel:+22674900515">+226 74 90 05 15</a>'
-        '<a class="contact-card__value" href="tel:+22672852430">+226 72 85 24 30</a></div>'
+        '<a class="contact-card__value" href="tel:+22674919515">+226 74 91 95 15</a>'
+        '<a class="contact-card__value" href="tel:+22672832430">+226 72 83 24 30</a></div>'
         '<div class="contact-card__item"><span class="contact-card__label">WhatsApp</span>'
-        '<a class="contact-card__value" href="https://wa.me/22674900515" target="_blank" rel="noopener">'
+        '<a class="contact-card__value" href="https://wa.me/22674919515" target="_blank" rel="noopener">'
         "Écrire sur WhatsApp " + arrow() + "</a>"
         '<span class="contact-card__note">Le plus direct pour un premier échange.</span></div>'
         '<div class="contact-card__item"><span class="contact-card__label">Localisation</span>'
@@ -130,7 +130,7 @@ def render():
         "</div>"
         '<p class="form__status" data-form-status role="status" aria-live="polite" hidden></p>'
         '<p style="margin-top:1rem;"><a class="link-arrow" data-form-fallback hidden '
-        'href="https://wa.me/22674900515" target="_blank" rel="noopener">Ouvrir WhatsApp '
+        'href="https://wa.me/22674919515" target="_blank" rel="noopener">Ouvrir WhatsApp '
         + arrow() + "</a></p>"
         "</form></div></div></section>"
         # Map
@@ -141,8 +141,8 @@ def render():
         "se déroulent dans vos établissements, vos lieux d'événement ou à distance. Les "
         "rendez-vous sont fixés au préalable, pour vous garantir toute notre attention.</p>"
         '<div class="contact-cta__meta" style="border-color:var(--line);color:var(--muted);">'
-        '<a href="tel:+22674900515">+226 74 90 05 15</a>'
-        '<a href="tel:+22672852430">+226 72 85 24 30</a></div></div>'
+        '<a href="tel:+22674919515">+226 74 91 95 15</a>'
+        '<a href="tel:+22672832430">+226 72 83 24 30</a></div></div>'
         '<div class="map-card reveal" style="--delay:120ms" aria-label="Ouagadougou, Burkina Faso">'
         '<div class="map-card__grid" aria-hidden="true"></div>'
         '<span class="map-card__pin" aria-hidden="true"></span>'
@@ -154,7 +154,7 @@ def render():
         "<h2>Avant de <em>nous écrire</em>.</h2>"
         '<p class="text-muted" style="margin-top:1.1rem;max-width:36ch;font-size:.9rem;">'
         "Les réponses aux questions que l'on nous pose le plus souvent.</p>"
-        '<p style="margin-top:1.4rem;"><a class="link-arrow" href="https://wa.me/22674900515" '
+        '<p style="margin-top:1.4rem;"><a class="link-arrow" href="https://wa.me/22674919515" '
         'target="_blank" rel="noopener">Poser une autre question ' + arrow() + "</a></p></div>"
         '<div class="faq reveal" style="--delay:120ms">' + faq + "</div></div></div></section>"
     )
@@ -169,13 +169,13 @@ def render():
             "contactPoint": [
                 {
                     "@type": "ContactPoint",
-                    "telephone": "+226 74 90 05 15",
+                    "telephone": "+226 74 91 95 15",
                     "contactType": "customer service",
                     "availableLanguage": "French",
                 },
                 {
                     "@type": "ContactPoint",
-                    "telephone": "+226 72 85 24 30",
+                    "telephone": "+226 72 83 24 30",
                     "contactType": "customer service",
                     "availableLanguage": "French",
                 },

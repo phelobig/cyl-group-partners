@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Page d'accueil."""
 
 from common import (
@@ -235,7 +235,7 @@ def render():
             "Un audit, un recrutement, une formation ou un événement à orchestrer ? "
             "Parlons de votre ambition, nous construirons la suite ensemble.",
             ("contact.html", "Prendre contact"),
-            ("https://wa.me/22674900515", "WhatsApp"),
+            ("https://wa.me/22674919515", "WhatsApp"),
         )
     )
 
@@ -248,14 +248,14 @@ def render():
         "url": "https://phelobig.github.io/cyl-group-partners/",
         "image": "https://phelobig.github.io/cyl-group-partners/assets/images/og-image.jpg",
         "logo": "https://phelobig.github.io/cyl-group-partners/assets/images/icon-512.png",
-        "telephone": ["+226 74 90 05 15", "+226 72 85 24 30"],
+        "telephone": ["+226 74 91 95 15", "+226 72 83 24 30"],
         "areaServed": "Burkina Faso",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Ouagadougou",
             "addressCountry": "BF",
         },
-        "sameAs": ["https://wa.me/22674900515"],
+        "sameAs": ["https://wa.me/22674919515"],
     }
 
     return layout(

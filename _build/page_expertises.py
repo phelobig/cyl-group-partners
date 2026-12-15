@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Page hub Expertises."""
 
 from common import (
@@ -106,7 +106,7 @@ def render():
             "Décrivez-nous votre contexte : nous vous dirons honnêtement quelle "
             "expertise est la plus utile aujourd’hui, et comment commencer.",
             ("contact.html", "Prendre contact"),
-            ("https://wa.me/22674900515", "WhatsApp"),
+            ("https://wa.me/22674919515", "WhatsApp"),
         )
     )
 

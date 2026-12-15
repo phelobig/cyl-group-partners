@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Composants partagés des pages services : diagnostic et commande."""
 
 from html import escape
@@ -179,10 +179,10 @@ def quote_section(service):
         "<h2>%s</h2>"
         '<p class="contact-card__note" style="margin-top:.8rem;font-size:.88rem;">%s</p>'
         '<div class="contact-card__item"><span class="contact-card__label">Par téléphone</span>'
-        '<a class="contact-card__value" href="tel:+22674900515">+226 74 90 05 15</a>'
-        '<a class="contact-card__value" href="tel:+22672852430">+226 72 85 24 30</a></div>'
+        '<a class="contact-card__value" href="tel:+22674919515">+226 74 91 95 15</a>'
+        '<a class="contact-card__value" href="tel:+22672832430">+226 72 83 24 30</a></div>'
         '<div class="contact-card__item"><span class="contact-card__label">WhatsApp</span>'
-        '<a class="contact-card__value" href="https://wa.me/22674900515" target="_blank" '
+        '<a class="contact-card__value" href="https://wa.me/22674919515" target="_blank" '
         'rel="noopener">Écrire sur WhatsApp %s</a>'
         '<span class="contact-card__note">Le plus direct pour un premier échange.</span></div>'
         '<div class="contact-card__item"><span class="contact-card__label">Localisation</span>'
@@ -216,7 +216,7 @@ def quote_section(service):
         "</div>"
         '<p class="form__status" data-form-status role="status" aria-live="polite" hidden></p>'
         '<p style="margin-top:1rem;"><a class="link-arrow" data-form-fallback hidden '
-        'href="https://wa.me/22674900515" target="_blank" rel="noopener">Ouvrir WhatsApp '
+        'href="https://wa.me/22674919515" target="_blank" rel="noopener">Ouvrir WhatsApp '
         "%s</a></p></form></div></div></section>"
         % (
             form_data["title"],

@@ -8,10 +8,10 @@ from services import SERVICES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "assets", "images")
 SITE = "https://phelobig.github.io/cyl-group-partners/"
-PHONE_1 = "+226 74 90 05 15"
-PHONE_2 = "+226 72 85 24 30"
-WA_1 = "https://wa.me/22674900515"
-WA_2 = "https://wa.me/22672852430"
+PHONE_1 = "+226 74 91 95 15"
+PHONE_2 = "+226 72 83 24 30"
+WA_1 = "https://wa.me/22674919515"
+WA_2 = "https://wa.me/22672832430"
 
 WIDTHS = {
     "mariage": [560, 840],
@@ -193,8 +193,8 @@ def header(page, solid=False):
         + "</ul></nav>"
         + '<div class="mobile-menu__foot">'
         + "<span>Ouagadougou · Burkina Faso</span>"
-        + '<a href="tel:+22674900515">+226 74 90 05 15</a>'
-        + '<a href="tel:+22672852430">+226 72 85 24 30</a>'
+        + '<a href="tel:+22674919515">+226 74 91 95 15</a>'
+        + '<a href="tel:+22672832430">+226 72 83 24 30</a>'
         + '<span style="color:var(--gold-soft);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.7rem;">Votre partenaire de confiance</span>'
         + "</div></div>"
     )
@@ -218,9 +218,9 @@ def footer():
         '<div class="footer__col"><h2>Navigation</h2><ul>' + nav + "</ul></div>"
         '<div class="footer__col"><h2>Expertises</h2><ul>' + links + "</ul></div>"
         '<div class="footer__col"><h2>Contact</h2><ul class="footer__contact">'
-        '<li><span>Téléphone</span><a href="tel:+22674900515">+226 74 90 05 15</a></li>'
-        '<li><span>Téléphone</span><a href="tel:+22672852430">+226 72 85 24 30</a></li>'
-        '<li><span>WhatsApp</span><a href="https://wa.me/22674900515" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>'
+        '<li><span>Téléphone</span><a href="tel:+22674919515">+226 74 91 95 15</a></li>'
+        '<li><span>Téléphone</span><a href="tel:+22672832430">+226 72 83 24 30</a></li>'
+        '<li><span>WhatsApp</span><a href="https://wa.me/22674919515" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>'
         '<li><span>Localisation</span><a href="contact.html">Ouagadougou, Burkina Faso</a></li>'
         "</ul></div></div>"
         '<div class="container footer__bottom">'
@@ -273,9 +273,9 @@ def cta_band(eyebrow="Un projet en tête&nbsp;?", title="Donnons-lui <em>de l’
         '<div class="contact-cta__body"><p>%s</p><div class="contact-cta__actions">'
         '<a class="btn btn--gold" href="%s">%s %s</a>%s</div>'
         '<div class="contact-cta__meta">'
-        '<a href="tel:+22674900515">+226 74 90 05 15</a>'
-        '<a href="tel:+22672852430">+226 72 85 24 30</a>'
-        '<a href="https://wa.me/22674900515" target="_blank" rel="noopener">WhatsApp</a>'
+        '<a href="tel:+22674919515">+226 74 91 95 15</a>'
+        '<a href="tel:+22672832430">+226 72 83 24 30</a>'
+        '<a href="https://wa.me/22674919515" target="_blank" rel="noopener">WhatsApp</a>'
         "</div></div></div></section>" % (eyebrow, title, text, primary[0], primary[1], arrow(), sec)
     )
 

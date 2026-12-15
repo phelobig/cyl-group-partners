@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Page Formation."""
 
 from common import (
@@ -223,7 +223,7 @@ def render():
                 "provider": {
                     "@type": "ProfessionalService",
                     "name": "CYL Group Partners",
-                    "telephone": ["+226 74 90 05 15", "+226 72 85 24 30"],
+                    "telephone": ["+226 74 91 95 15", "+226 72 83 24 30"],
                     "areaServed": "Burkina Faso",
                     "address": {
                         "@type": "PostalAddress",

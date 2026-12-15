@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Page Événements."""
 
 from common import (
@@ -212,7 +212,7 @@ def render():
             "Une date, une envie, une contrainte : dites-nous tout. Nous vous répondrons "
             "avec une première intention et les prochaines étapes.",
             ("contact.html", "Prendre contact"),
-            ("https://wa.me/22674900515", "WhatsApp"),
+            ("https://wa.me/22674919515", "WhatsApp"),
         )
     )
 
@@ -227,7 +227,7 @@ def render():
                 "provider": {
                     "@type": "ProfessionalService",
                     "name": "CYL Group Partners",
-                    "telephone": ["+226 74 90 05 15", "+226 72 85 24 30"],
+                    "telephone": ["+226 74 91 95 15", "+226 72 83 24 30"],
                     "areaServed": "Burkina Faso",
                     "address": {
                         "@type": "PostalAddress",
